@@ -1,0 +1,399 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050807;
+    color: white;
+    font-family: 'Rajdhani', Arial, sans-serif;
+}
+
+.navbar {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #080e0b;
+    border-bottom: 1px solid #123c24;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: #00ff66;
+    font-size: 27px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.nav-links a:hover {
+    color: #00ff66;
+}
+
+button {
+    background: linear-gradient(90deg, #00ff66, #00bd48);
+    color: #001b0b;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 7px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px #00ff6680;
+}
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    padding: 80px 9%;
+    background:
+    linear-gradient(90deg, #030806 5%, #030806df 45%, #03080640),
+    url("https://images.unsplash.com/photo-1607513746994-51f730a44832?auto=format&fit=crop&w=1800&q=85");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-badge {
+    color: #00ff66;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 7vw, 75px);
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.hero h1:hover {
+    color: #00ff66;
+}
+
+.hero p {
+    color: #c4d2c9;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.hero-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 35px;
+    color: #b7ffc9;
+}
+
+section:not(.hero):not(.dashboard) {
+    padding: 80px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 42px;
+    color: #00ff66;
+}
+
+.section-description {
+    text-align: center;
+    color: #aebbb3;
+    margin: 12px 0 40px;
+    font-size: 18px;
+}
+
+.features-grid,
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.feature-card,
+.plan-card {
+    background: linear-gradient(145deg, #111d16, #080e0b);
+    border: 1px solid #174c2b;
+    border-radius: 15px;
+    padding: 30px 22px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.feature-card:hover,
+.plan-card:hover {
+    transform: translateY(-8px);
+    border-color: #00ff66;
+    box-shadow: 0 0 25px #00ff6620;
+}
+
+.feature-card h3,
+.plan-card h3 {
+    color: #00ff66;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.feature-card p,
+.plan-card p {
+    color: #bdc9c1;
+    font-size: 17px;
+    margin: 10px 0;
+}
+
+.plan-card h2 {
+    color: white;
+    margin: 20px 0;
+    font-size: 27px;
+}
+
+.plan-card button {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.plan-card.featured {
+    border: 2px solid #00ff66;
+    box-shadow: 0 0 25px #00ff6620;
+}
+
+.dashboard {
+    display: none;
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #111d16;
+    border: 1px solid #00ff66;
+    border-radius: 15px;
+    color: white;
+}
+
+.dashboard h2 {
+    color: #00ff66;
+    margin-bottom: 20px;
+}
+
+.dashboard p {
+    margin: 12px 0;
+}
+
+.auth-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000d;
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.auth-modal.active {
+    display: flex;
+}
+
+.auth-card {
+    background: #101b14;
+    border: 1px solid #00ff66;
+    border-radius: 15px;
+    padding: 35px;
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+}
+
+.auth-card h2 {
+    color: #00ff66;
+    margin: 15px 0 25px;
+}
+
+.auth-card input {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 15px 0;
+    background: #050b07;
+    border: 1px solid #28583a;
+    border-radius: 7px;
+    color: white;
+}
+
+.auth-card form button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.auth-card > button {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    padding: 8px 13px;
+}
+
+.auth-card a {
+    color: #00ff66;
+}
+
+#authMessage {
+    color: #00ff66;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #080e0b;
+    border-top: 1px solid #174c2b;
+    color: #9eafa4;
+}
+
+@media(max-width: 650px) {
+    .navbar {
+        padding: 15px;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 550px;
+        padding: 60px 7%;
+    }
+
+    .hero-features {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero-buttons {
+        flex-wrap: wrap;
+    }
+
+    .dashboard {
+        margin: 25px 15px;
+    }
+}
+.plugin-store {
+  background: #050807;
+  color: #00ff66;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.plugin-store input,
+.plugin-store select {
+  padding: 13px;
+  margin: 8px;
+  border-radius: 8px;
+  border: 1px solid #00ff66;
+  background: #111;
+  color: white;
+}
+
+.plugin-store button {
+  padding: 13px 25px;
+  background: #00ff66;
+  color: black;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.mod-card {
+  background: #101713;
+  border: 1px solid #00ff66;
+  padding: 18px;
+  margin: 15px auto;
+  max-width: 650px;
+  border-radius: 12px;
+}
+
+.mod-card a {
+  color: #00ff66;
+}
+
+/* NEXORA HOST Minecraft Gallery */
+
+.minecraft-gallery {
+  padding: 50px 20px;
+  text-align: center;
+  background: #050807;
+  color: #00ff66;
+}
+
+.minecraft-gallery h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.minecraft-gallery p {
+  color: #ffffff;
+  margin-bottom: 30px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid #00ff66;
+  transition: 0.3s;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px #00ff66;
+}
+
+@media (max-width: 600px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}

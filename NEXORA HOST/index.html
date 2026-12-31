@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA HOST | Minecraft Hosting</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#050807;color:#fff}
+header{position:sticky;top:0;z-index:10;background:#080e0a;border-bottom:1px solid #17452a;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:bold;color:#00ff66}
+nav a{color:white;text-decoration:none;margin:0 10px}
+button{background:#00e65c;color:#001b0b;border:0;border-radius:7px;padding:12px 20px;font-weight:bold;cursor:pointer}
+button:hover{background:#7dffad}
+.outline{background:transparent;color:#00ff66;border:1px solid #00ff66}
+section{padding:65px 7%}
+.hero{min-height:470px;display:flex;align-items:center;background:linear-gradient(90deg,#000e,#0008),url("images/photo1.jpg") center/cover}
+.hero h1{font-size:48px;margin-bottom:18px}
+.hero h1 span,h2 span{color:#00ff66}
+.hero p{font-size:18px;color:#ddd;max-width:570px;line-height:1.6;margin-bottom:25px}
+h2{text-align:center;font-size:32px;margin-bottom:35px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#0c1510;border:1px solid #17452a;border-radius:12px;padding:22px}
+.card h3{color:#00ff66;font-size:22px;margin-bottom:12px}
+.card p{color:#bbb;margin:10px 0}
+.price{font-size:28px;margin:15px 0}
+.gallery .card{padding:10px}
+.gallery img{width:100%;height:180px;object-fit:cover;border-radius:8px;display:block}
+.gallery h3{padding:10px 5px 3px}
+.authbox{max-width:430px;margin:25px auto;background:#0c1510;padding:28px;border:1px solid #17452a;border-radius:12px}
+input,select{width:100%;padding:13px;margin:9px 0;background:#050807;border:1px solid #28583a;border-radius:6px;color:white}
+.authbox button{width:100%;margin-top:10px}
+.hidden{display:none!important}
+.message{color:#00ff66;margin-top:12px;overflow-wrap:anywhere}
+.dashboard{background:#080d0a}
+.stat{background:#101c14;padding:20px;border-radius:9px;border:1px solid #17452a}
+.stat strong{color:#00ff66;font-size:25px}
+footer{text-align:center;padding:30px;color:#888;border-top:1px solid #17452a}
+@media(max-width:700px){header{justify-content:center}nav{width:100%;text-align:center}nav a{font-size:13px;margin:5px}.hero h1{font-size:35px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">NEXORA HOST</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#plans">Plans</a>
+  <a href="#gallery">Photos</a>
+  <a href="#dashboard" id="dashboardLink" class="hidden">Dashboard</a>
+ </nav>
+ <div>
+  <button class="outline" onclick="showAuth('login')">Login</button>
+  <button onclick="showAuth('register')">Register</button>
+ </div>
+</header>
+
+<section class="hero" id="home">
+ <div>
+  <h1>POWER YOUR <span>MINECRAFT</span> WORLD</h1>
+  <p>Build your own Minecraft world with powerful hosting, reliable performance and easy server management.</p>
+  <button onclick="document.getElementById('plans').scrollIntoView()">Explore Plans</button>
+  <button class="outline" onclick="showAuth('register')">Get Started</button>
+ </div>
+</section>
+
+<section id="gallery">
+ <h2>OUR <span>MINECRAFT WORLD</span></h2>
+ <div class="cards gallery">
+  <div class="card"><img src="images/photo1.jpg" alt="Minecraft World"><h3>Minecraft World</h3></div>
+  <div class="card"><img src="images/photo2.jpg" alt="Minecraft Lobby"><h3>Minecraft Lobby</h3></div>
+  <div class="card"><img src="images/photo3.jpg" alt="Minecraft Server"><h3>Minecraft Server</h3></div>
+  <div class="card"><img src="images/photo4.jpg" alt="Minecraft Gaming"><h3>Minecraft Gaming</h3></div>
+ </div>
+</section>
+
+<section id="plans">
+ <h2>OUR <span>HOSTING PLANS</span></h2>
+ <div class="cards" id="plansList"><div class="card">Loading plans...</div></div>
+</section>
+
+<section id="authSection" class="hidden">
+ <div class="authbox">
+  <h2 id="authTitle">LOGIN</h2>
+  <form id="authForm">
+   <input id="authName" placeholder="Your Name" class="hidden">
+   <input id="authEmail" type="email" placeholder="Email Address" required>
+   <input id="authPassword" type="password" placeholder="Password" required>
+   <button id="authSubmit" type="submit">Login</button>
+  </form>
+  <p id="authMessage" class="message"></p>
+  <p style="margin-top:18px;text-align:center">
+   <a href="#" onclick="showAuth('login');return false" style="color:#00ff66">Login</a> |
+   <a href="#" onclick="showAuth('register');return false" style="color:#00ff66">Register</a>
+  </p>
+ </div>
+</section>
+
+<section id="dashboard" class="dashboard hidden">
+ <h2>MY <span>DASHBOARD</span></h2>
+ <p id="welcome" style="text-align:center;margin-bottom:25px"></p>
+ <div class="cards">
+  <div class="stat"><p>Account</p><strong>Active</strong></div>
+  <div class="stat"><p>Servers</p><strong id="serverCount">0</strong></div>
+ </div>
+
+ <div style="margin-top:40px">
+  <h2>CREATE <span>SERVER</span></h2>
+  <div class="authbox">
+   <input id="serverName" placeholder="Server Name">
+   <select id="serverPlan"><option value="">Select Hosting Plan</option></select>
+   <button onclick="createServer()">Create Server</button>
+   <p id="serverMessage" class="message"></p>
+  </div>
+ </div>
+
+ <div style="margin-top:35px">
+  <h2>MY <span>SERVERS</span></h2>
+  <div class="cards" id="serversList"><div class="card">No servers loaded.</div></div>
+ </div>
+
+ <div style="margin-top:35px">
+  <h2><span>PAYMENT</span> CENTER</h2>
+  <div class="card">
+   <h3>Hosting Payments</h3>
+   <p>Choose a hosting plan to view its price.</p>
+   <p>Online payments will be enabled after connecting a payment gateway.</p>
+  </div>
+ </div>
+ <div style="text-align:center;margin-top:30px">
+  <button class="outline" onclick="logout()">Logout</button>
+ </div>
+</section>
+
+<footer>
+ <p>© 2026 NEXORA HOST. All Rights Reserved.</p>
+ <p style="margin-top:8px">Power Your Minecraft World.</p>
+</footer>
+
+<script>
+const API="http://localhost:3000/api";
+let token=localStorage.getItem("nexora_token");
+let selectedPlan=null;
+
+function showAuth(mode){
+ document.getElementById("authSection").classList.remove("hidden");
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("authTitle").textContent=mode==="login"?"LOGIN":"CREATE ACCOUNT";
+ document.getElementById("authSubmit").textContent=mode==="login"?"Login":"Register";
+ const name=document.getElementById("authName");
+ name.classList.toggle("hidden",mode==="login");
+ name.required=mode==="register";
+ document.getElementById("authMessage").textContent="";
+ document.getElementById("authForm").dataset.mode=mode;
+ document.getElementById("authSection").scrollIntoView();
+}
+
+document.getElementById("authForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const mode=this.dataset.mode||"login";
+ const message=document.getElementById("authMessage");
+ const data={
+  email:document.getElementById("authEmail").value,
+  password:document.getElementById("authPassword").value
+ };
+ if(mode==="register")data.name=document.getElementById("authName").value;
+ message.textContent="Please wait...";
+ try{
+  const response=await fetch(API+"/auth/"+mode,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(data)
+  });
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||result.message||"Authentication failed");
+  const newToken=result.token||result.accessToken||result.data?.token;
+  if(!newToken)throw new Error("API did not return a login token. Check the backend response.");
+  token=newToken;
+  localStorage.setItem("nexora_token",token);
+  document.getElementById("authSection").classList.add("hidden");
+  openDashboard(result.user||result.data?.user);
+ }catch(error){message.textContent=error.message}
+});
+
+async function loadPlans(){
+ const list=document.getElementById("plansList");
+ const select=document.getElementById("serverPlan");
+ try{
+  const response=await fetch(API+"/plans");
+  const result=await response.json();
+  if(!response.ok)throw new Error("Plans API error");
+  const plans=Array.isArray(result)?result:(result.plans||result.data||[]);
+  list.innerHTML="";
+  select.innerHTML='<option value="">Select Hosting Plan</option>';
+  plans.forEach(plan=>{
+   const price=Number(plan.price_cents||0)/100;
+   const name=plan.name||plan.title||"Hosting Plan";
+   const ram=plan.ram_mb??plan.memory??0;
+   const disk=plan.disk_mb??plan.disk??0;
+   const cpu=plan.cpu_percent??plan.cpu??0;
+   const card=document.createElement("div");
+   card.className="card";
+   const title=document.createElement("h3");
+   title.textContent=name;
+   const cost=document.createElement("div");
+   cost.className="price";
+   cost.textContent=price===0?"FREE":"$"+price.toFixed(2)+" / month";
+   const details=document.createElement("p");
+   details.textContent="RAM: "+ram+" MB | Disk: "+disk+" MB | CPU: "+cpu+"%";
+   const button=document.createElement("button");
+   button.textContent="Choose Plan";
+   button.onclick=()=>choosePlan(String(plan.id));
+   card.append(title,cost,details,button);
+   list.appendChild(card);
+   const option=document.createElement("option");
+   option.value=plan.id;
+   option.textContent=name+" - "+(price===0?"Free":"$"+price.toFixed(2));
+   select.appendChild(option);
+  });
+  if(!plans.length)list.textContent="No plans available.";
+ }catch(error){
+  list.textContent="Could not connect to hosting API. Check that backend is running.";
+ }
+}
+
+function choosePlan(id){
+ selectedPlan=id;
+ document.getElementById("serverPlan").value=id;
+ if(!token)showAuth("register");
+ else{
+  document.getElementById("dashboard").classList.remove("hidden");
+  document.getElementById("dashboard").scrollIntoView();
+ }
+}
+
+async function openDashboard(user){
+ document.getElementById("authSection").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ document.getElementById("dashboardLink").classList.remove("hidden");
+ document.getElementById("welcome").textContent="Welcome "+(user?.name||user?.email||"to NEXORA HOST");
+ if(selectedPlan)document.getElementById("serverPlan").value=selectedPlan;
+ await loadServers();
+ document.getElementById("dashboard").scrollIntoView();
+}
+
+async function createServer(){
+ const name=document.getElementById("serverName").value.trim();
+ const planId=document.getElementById("serverPlan").value;
+ const message=document.getElementById("serverMessage");
+ if(!name||!planId){message.textContent="Enter a server name and select a plan.";return}
+ message.textContent="Sending server request...";
+ try{
+  const response=await fetch(API+"/servers",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+   body:JSON.stringify({name:name,plan_id:Number(planId)})
+  });
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||result.message||"Server creation failed");
+  message.textContent="Server request submitted.";
+  document.getElementById("serverName").value="";
+  await loadServers();
+ }catch(error){message.textContent=error.message}
+}
+
+async function loadServers(){
+ const list=document.getElementById("serversList");
+ try{
+  const response=await fetch(API+"/servers",{headers:{"Authorization":"Bearer "+token}});
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||"Could not load servers");
+  const servers=Array.isArray(result)?result:(result.servers||result.data||[]);
+  document.getElementById("serverCount").textContent=servers.length;
+  list.innerHTML="";
+  if(!servers.length){list.innerHTML='<div class="card">You have no servers yet.</div>';return}
+  servers.forEach(server=>{
+   const card=document.createElement("div");
+   card.className="card";
+   const title=document.createElement("h3");
+   title.textContent=server.name||"Minecraft Server";
+   const status=document.createElement("p");
+   status.textContent="Status: "+(server.status||"Unknown");
+   const id=document.createElement("p");
+   id.textContent="Server ID: "+(server.id??"N/A");
+   card.append(title,status,id);
+   list.appendChild(card);
+  });
+ }catch(error){
+  list.innerHTML="";
+  const card=document.createElement("div");
+  card.className="card";
+  card.textContent="Server list unavailable: "+error.message;
+  list.appendChild(card);
+ }
+}
+
+function logout(){
+ localStorage.removeItem("nexora_token");
+ token=null;
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("dashboardLink").classList.add("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+loadPlans();
+if(token)openDashboard();
+</script>
+
+<!-- NEXORA HOST - Minecraft Gallery -->
+<section class="minecraft-gallery">
+  <h2>Explore NEXORA HOST</h2>
+  <p>Power Your Minecraft World</p>
+
+  <div class="gallery-grid">
+    <img src="./images/photo1.jpg" alt="Minecraft World 1">
+    <img src="./images/photo2.jpg" alt="Minecraft World 2">
+    <img src="./images/photo3.jpg" alt="Minecraft World 3">
+    <img src="./images/photo4.jpg" alt="Minecraft World 4">
+  </div>
+</section>
+</body>
+</html>
+
+</body>
+</html>
